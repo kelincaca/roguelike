@@ -29,4 +29,5 @@ struct Slime
 	};
 	int currentState = STATE_WONDERING;
 	float changeStateTimer = 1;
+	int health = 30;
 };

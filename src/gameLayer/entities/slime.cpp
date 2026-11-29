@@ -22,27 +22,18 @@ void Slime::update(float deltaTime,std::ranlux24_base& rng,Vector2 playerPositio
 {
 	changeStateTimer -= deltaTime;
 
-	if (changeStateTimer < 0)
+	float distanceToPlayer =
+		Vector2Distance(playerPosition, getPosition());
+
+	const float CHASE_DISTANCE = 4.0f;
+
+	if (distanceToPlayer < CHASE_DISTANCE)
 	{
-		changeStateTimer = getRandomFloat(rng, 1, 7);
-
-		float distanceToPlayer = Vector2Distance(playerPosition, getPosition());
-
-		if (distanceToPlayer < 20)
-		{
-			if (getRandomChance(rng, 0.8))
-			{
-				currentState = STATE_CHASING;
-			}
-			else
-			{
-				currentState = STATE_WONDERING;
-			}
-		}
-		else
-		{
-			currentState = STATE_WONDERING;
-		}
+		currentState = STATE_CHASING;
+	}
+	else
+	{
+		currentState = STATE_WONDERING;
 	}
 
 	switch (currentState)
