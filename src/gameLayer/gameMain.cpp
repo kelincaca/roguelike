@@ -90,33 +90,10 @@ bool updateGame()
         resetRound();
     }
 
-    const float PLAYER_SPEED = 10.0f;
 
     if (gameData.player.health > 0 && gameData.slime.health > 0)
     {
-        if (IsKeyDown(KEY_A))
-        {
-            gameData.player.physics.transform.pos.x -=
-                PLAYER_SPEED * deltaTime;
-        }
-
-        if (IsKeyDown(KEY_D))
-        {
-            gameData.player.physics.transform.pos.x +=
-                PLAYER_SPEED * deltaTime;
-        }
-
-        if (IsKeyDown(KEY_W))
-        {
-            gameData.player.physics.transform.pos.y -=
-                PLAYER_SPEED * deltaTime;
-        }
-
-        if (IsKeyDown(KEY_S))
-        {
-            gameData.player.physics.transform.pos.y +=
-                PLAYER_SPEED * deltaTime;
-        }
+        gameData.player.update(deltaTime);
 
         gameData.player.physics.updateForces(deltaTime);
         gameData.player.physics.resolveConstrains(gameData.gameMap);
@@ -164,18 +141,10 @@ bool updateGame()
         }
 
         if (gameData.slime.health > 0 &&
-            gameData.player.hurtCooldown <= 0.0f &&
             gameData.player.physics.transform.intersectTransform(
                 gameData.slime.physics.transform))
         {
-            gameData.player.health -= 10;
-
-            if (gameData.player.health < 0)
-            {
-                gameData.player.health = 0;
-            }
-
-            gameData.player.hurtCooldown = 0.8f;
+            gameData.player.takeDamage(10);
         }
     }
 
